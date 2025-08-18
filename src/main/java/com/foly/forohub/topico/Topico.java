@@ -1,6 +1,7 @@
 package com.foly.forohub.topico;
 
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -20,7 +21,6 @@ public class Topico {
     private Long id;
     private String titulo;
     private String mensaje;
-    @Column(name = "fechaCreacion", nullable = false)
     private LocalDateTime fechaCreacion;
     private Boolean status;
     private String autor;
@@ -35,4 +35,28 @@ public class Topico {
         this.autor = datos.autor();
         this.curso = datos.curso();
     }
+
+
+    public void actualizarInformacion(@Valid datosActualizacionTopico datos) {
+        if (datos.titulo() != null){
+            this.titulo = datos.titulo();
+        }
+        if (datos.mensaje() != null){
+            this.mensaje = datos.mensaje();
+        }
+        if (datos.status() != null){
+            this.status = datos.status();
+        }
+        if (datos.autor() != null){
+            this.autor = datos.autor();
+        }
+        if (datos.curso() != null){
+            this.curso = datos.curso();
+        }
+    }
+
+
+
+
+
 }
